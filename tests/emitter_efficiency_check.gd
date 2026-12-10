@@ -44,8 +44,8 @@ func run() -> void:
 		and is_equal_approx(game.enemies[0].burn_efficiency, 0.6)) and passed
 	game._process(0.2)
 	passed = check("Fire ticks keep their originating emitter",
-		is_equal_approx(game.emitter_report[upper].effective_by_source[Metrics.DamageSource.BURN], 1.05)
-		and is_equal_approx(game.emitter_report[right].effective_by_source[Metrics.DamageSource.BURN], 0.6)
+		is_equal_approx(game.emitter_report[upper].effective_by_source[Metrics.DamageSource.BURN], 6.0 * (0.2 + 0.01))
+		and is_equal_approx(game.emitter_report[right].effective_by_source[Metrics.DamageSource.BURN], 6.0 * 0.2 * 0.6)
 		and game.emitter_report[upper].shots == 1 and game.emitter_report[right].shots == 1) and passed
 
 	game.reset()

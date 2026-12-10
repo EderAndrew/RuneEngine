@@ -199,7 +199,7 @@ func _process(delta):
 		for e in enemies:
 			e.slow = maxf(0,e.slow-delta)
 			if e.burn > 0:
-				apply_emitter_damage(e, 5.0 * delta * e.burn_efficiency, e.burn_source, CombatMetrics.DamageSource.BURN)
+				apply_emitter_damage(e, 6.0 * delta * e.burn_efficiency, e.burn_source, CombatMetrics.DamageSource.BURN)
 				e.burn -= delta
 			e.pos.x -= e.speed*delta*(0.45 if e.slow > 0 else 1.0)
 			if e.hp > 0.0:

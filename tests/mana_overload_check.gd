@@ -33,7 +33,7 @@ func run() -> void:
 	game.enemies = [{"pos": Vector2(500, 200), "hp": 300.0, "maxhp": 300.0, "kind": 0, "speed": 0.0, "slow": 0.0, "burn": 0.0}]
 	game._process(0.01)
 	game._process(0.2)
-	passed = expect("Overloaded burn damage", 300.0 - game.enemies[0].hp, (dominant_nominal + 1.0) * 20.0 / 27.0) and passed
+	passed = expect("Overloaded burn damage", 300.0 - game.enemies[0].hp, (dominant_nominal + 6.0 * 0.2) * 20.0 / 27.0) and passed
 
 	game.board[Vector2i(1, 2)] = 8
 	game.board[Vector2i(4, 1)] = 5
@@ -88,7 +88,7 @@ func check_echo_boundaries_and_damage(game) -> bool:
 				passed = expect("Echo preserves Fire duration", game.enemies[0].burn, 2.0) and passed
 				game._process(0.2)
 				passed = expect("Echo Fire tick uses overload only", 300.0 - game.enemies[0].hp,
-					(nominal + 1.0) * factor) and passed
+					(nominal + 6.0 * 0.2) * factor) and passed
 			2:
 				passed = expect("Echo preserves Ice duration", game.enemies[0].slow, 1.6) and passed
 	return passed
