@@ -22,7 +22,7 @@ func run() -> void:
 			var expected_factor := 20.0 / 32.0 if linear else 5.0 / 6.0
 			passed = game.known_mana_cost == expected_mana and passed
 			passed = game.emitters.size() == (1 if linear else 2) and passed
-			var expected_damage := 132.9060483072 if linear else 28.8 / pow(2.0, 0.15)
+			var expected_damage := 137.2759363584 if linear else 30.6 / pow(2.0, 0.15)
 			for emitter in game.emitters:
 				passed = is_equal_approx(emitter.efficiency, expected_factor) and passed
 				passed = is_equal_approx(emitter.damage, expected_damage) and passed

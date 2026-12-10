@@ -26,7 +26,7 @@ func run() -> void:
 	passed = check("Two selected outputs split damage; third path costs nothing",
 		result.emitters.size() == 2 and result.known_mana_cost == 13
 		and is_equal_approx(result.emitters[0].damage, 20.0 * RELATIVE_DAMAGE)
-		and is_equal_approx(result.emitters[1].damage, 20.0 * 1.48 * RELATIVE_DAMAGE)) and passed
+		and is_equal_approx(result.emitters[1].damage, 20.0 * 1.56 * RELATIVE_DAMAGE)) and passed
 
 	var uneven := {CORE: -1, Vector2i(1, 2): 4, Vector2i(2, 2): 5,
 		Vector2i(2, 1): 9, Vector2i(2, 3): 5, Vector2i(3, 3): 9, Vector2i(2, 4): 9}
@@ -50,7 +50,7 @@ func run() -> void:
 	game.enemies = [{"pos": Vector2(500, 200), "hp": 500.0, "maxhp": 500.0,
 		"kind": 0, "speed": 0.0, "slow": 0.0, "burn": 0.0}]
 	game._process(0.01)
-	var echo_compiled := 20.0 * 1.48 * RELATIVE_DAMAGE * RELATIVE_DAMAGE
+	var echo_compiled := 20.0 * 1.56 * RELATIVE_DAMAGE * RELATIVE_DAMAGE
 	passed = check("Nested Echo inherits amplification and applies its half efficiency once",
 		game.emitters[0].pos == echo_emitter and game.emitters[0].efficiency == 0.5
 		and is_equal_approx(game.emitters[0].damage, echo_compiled)

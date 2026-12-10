@@ -68,7 +68,7 @@ func check_echo_boundaries_and_damage(game) -> bool:
 		game.reset()
 		var element: int = fixture[0]
 		var factor := 20.0 / float(fixture[1])
-		var nominal := 10.0 * 1.6 * 1.48 * 1.64 * 1.768
+		var nominal := 10.0 * 1.7 * 1.56 * 1.64 * 1.768
 		game.board = {game.core: -1, Vector2i(1, 2): element, Vector2i(2, 2): 8,
 			Vector2i(3, 2): 8, Vector2i(4, 2): 4, Vector2i(5, 2): 7, Vector2i(5, 3): 9}
 		game.start_wave()

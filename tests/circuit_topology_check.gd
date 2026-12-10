@@ -60,14 +60,14 @@ func run() -> void:
 	var echo_before := {CORE: -1, ENTRY: 8, RIGHT: 5,
 		Vector2i(3, 2): 9, ABOVE_RIGHT: 9}
 	passed = check("Shared Echo amplifies both Split outputs",
-		matches(echo_before, 9, [split_damage * 1.6, split_damage * 1.6])) and passed
+		matches(echo_before, 9, [split_damage * 1.7, split_damage * 1.7])) and passed
 	passed = check("Echo after Split amplifies only its own output",
 		matches({CORE: -1, ENTRY: 5, RIGHT: 8, Vector2i(3, 2): 9, ABOVE: 9},
-			9, [split_damage * 1.6, split_damage])) and passed
+			9, [split_damage * 1.7, split_damage])) and passed
 	passed = check("Nested Echo stack stays within its subtree",
 		matches({CORE: -1, ENTRY: 5, ABOVE: 9, RIGHT: 8, Vector2i(3, 2): 5,
 			Vector2i(4, 2): 8, Vector2i(5, 2): 9, Vector2i(3, 3): 9},
-			16, [nested_damage * 1.6 * 1.48, nested_damage * 1.6, split_damage])) and passed
+			16, [nested_damage * 1.7 * 1.56, nested_damage * 1.7, split_damage])) and passed
 
 	var convergence := {CORE: -1, ENTRY: 5, RIGHT: 0, ABOVE: 0, ABOVE_RIGHT: 9}
 	passed = check("Direct convergence on an emitter is invalid", rejects_cycle(convergence)) and passed
@@ -91,7 +91,7 @@ func run() -> void:
 		and not selected.operational_costs.has(core_down)) and passed
 	generator_paths[ENTRY] = 7
 	passed = check("Generator skips incomplete right and prefers up over down",
-		matches(generator_paths, 5, [16.0])
+		matches(generator_paths, 5, [17.0])
 		and Compiler.compile(generator_paths, CORE).operational_outputs.get(CORE) == [core_up]) and passed
 	generator_paths.erase(Vector2i(0, 0))
 	passed = check("Generator falls back to down when right and up are incomplete",

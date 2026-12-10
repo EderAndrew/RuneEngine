@@ -16,7 +16,7 @@ func line(runes: Array) -> Dictionary:
 
 func run() -> void:
 	var passed := check("First Charge keeps full bonus", matches(line([7]), 8, [25.0]))
-	for fixture in [[4, 2.0, 4], [8, 1.6, 3]]:
+	for fixture in [[4, 2.0, 4], [8, 1.7, 3]]:
 		var stack := []
 		var damage := 10.0
 		for index in range(8):
@@ -26,13 +26,13 @@ func run() -> void:
 				matches(line(stack), 2 + fixture[2] * stack.size(), [damage])) and passed
 
 	passed = check("Charge, Boost, Echo share one count",
-		matches(line([7, 4, 8]), 15, [62.28])) and passed
+		matches(line([7, 4, 8]), 15, [65.16])) and passed
 	passed = check("Echo, Boost, Charge have a different order result",
-		matches(line([8, 4, 7]), 15, [56.448])) and passed
+		matches(line([8, 4, 7]), 15, [59.976])) and passed
 	var speed_board := line([7, 6, 1, 4, 8])
 	var speed_result := Compiler.compile(speed_board, CORE)
 	passed = check("Speed and Fire preserve amplification count and cadence",
-		matches(speed_board, 22, [62.28])
+		matches(speed_board, 22, [65.16])
 		and is_equal_approx(speed_result.emitters[0].interval, 0.85 * 1.7 * 0.65)
 		and speed_result.emitters[0].element == 1) and passed
 	var reversed_board := {}
@@ -41,16 +41,16 @@ func run() -> void:
 	for cell in cells:
 		reversed_board[cell] = speed_board[cell]
 	passed = check("Placement order and recompilation do not affect the path",
-		matches(reversed_board, 22, [62.28]) and matches(speed_board, 22, [62.28])) and passed
+		matches(reversed_board, 22, [65.16]) and matches(speed_board, 22, [65.16])) and passed
 
 	var diverging := {CORE: -1, ENTRY: 4, RIGHT: 5, Vector2i(3, 2): 8,
 		Vector2i(4, 2): 9, ABOVE_RIGHT: 7, Vector2i(2, 0): 9}
 	passed = check("Both Split outputs inherit the same Boost count",
-		matches(diverging, 19, [20.0 * 1.48 / pow(2.0, 0.15), 20.0 * 2.2 / pow(2.0, 0.15)])) and passed
+		matches(diverging, 19, [20.0 * 1.56 / pow(2.0, 0.15), 20.0 * 2.2 / pow(2.0, 0.15)])) and passed
 	diverging[Vector2i(2, 3)] = 7
 	diverging[Vector2i(2, 4)] = 9
 	passed = check("Third Split output contributes no damage or cost",
-		matches(diverging, 19, [20.0 * 1.48 / pow(2.0, 0.15), 20.0 * 2.2 / pow(2.0, 0.15)])) and passed
+		matches(diverging, 19, [20.0 * 1.56 / pow(2.0, 0.15), 20.0 * 2.2 / pow(2.0, 0.15)])) and passed
 	diverging.erase(Vector2i(4, 2))
 	diverging.erase(Vector2i(2, 4))
 	passed = check("Incomplete amplified outputs leave a full single path",
@@ -61,7 +61,7 @@ func run() -> void:
 		Vector2i(3, 2): 8, Vector2i(4, 2): 5, Vector2i(5, 2): 7,
 		Vector2i(5, 3): 9, Vector2i(4, 1): 4, Vector2i(4, 0): 9}
 	passed = check("Nested siblings independently inherit Boost and Echo",
-		matches(nested, 27, [nested_damage * 1.48 * 1.96, nested_damage * 1.48 * 1.64,
+		matches(nested, 27, [nested_damage * 1.56 * 1.96, nested_damage * 1.56 * 1.64,
 				20.0 / pow(2.0, 0.15)])) and passed
 
 	var game = load("res://main.tscn").instantiate()
